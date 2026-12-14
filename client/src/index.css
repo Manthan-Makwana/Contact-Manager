@@ -1,0 +1,160 @@
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --color-app-bg: #F9FAFB;
+  --color-sidebar: #F5F6F8;
+  --color-surface: #FFFFFF;
+  --color-text-primary: #18181B;
+  --color-text-secondary: #71717A;
+  --color-text-muted: #A1A1AA;
+  --color-border: #E4E4E7;
+  --color-action: #2563EB;
+  --color-success: #15803D;
+  --color-error: #DC2626;
+}
+
+:root {
+  --cx-bg: #F9FAFB;
+  --cx-sidebar: #F5F6F8;
+  --cx-surface: #FFFFFF;
+  --cx-surface-subtle: #FAFAFA;
+  --cx-hover: #F5F6F8;
+  --cx-active: #EAECEF;
+  --cx-text: #18181B;
+  --cx-text-secondary: #71717A;
+  --cx-text-muted: #A1A1AA;
+  --cx-border: #E4E4E7;
+}
+
+html.dark {
+  --cx-bg: #09090B;
+  --cx-sidebar: #111113;
+  --cx-surface: #18181B;
+  --cx-surface-subtle: #1F1F23;
+  --cx-hover: #27272A;
+  --cx-active: #27272A;
+  --cx-text: #FAFAFA;
+  --cx-text-secondary: #A1A1AA;
+  --cx-text-muted: #71717A;
+  --cx-border: #27272A;
+  color-scheme: dark;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--cx-bg);
+    color: var(--cx-text);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+/* Automatic dark-mode surface/border/text adaptation while preserving exact light hex fidelity */
+html.dark .bg-\[\#F9FAFB\] { background-color: var(--cx-bg) !important; }
+html.dark .bg-\[\#F5F6F8\] { background-color: var(--cx-sidebar) !important; }
+html.dark .bg-white { background-color: var(--cx-surface) !important; }
+html.dark .bg-\[\#FAFAFA\] { background-color: var(--cx-surface-subtle) !important; }
+html.dark .bg-\[\#F4F4F5\] { background-color: #27272A !important; }
+html.dark .bg-\[\#EAECEF\] { background-color: #27272A !important; }
+html.dark .hover\:bg-\[\#F5F6F8\]:hover { background-color: var(--cx-hover) !important; }
+html.dark .hover\:bg-\[\#EAECEF\]:hover { background-color: #3F3F46 !important; }
+html.dark .hover\:bg-\[\#ECEEF2\]\/80:hover { background-color: #27272A !important; }
+html.dark .text-\[\#18181B\] { color: var(--cx-text) !important; }
+html.dark .text-\[\#3F3F46\] { color: #D4D4D8 !important; }
+html.dark .text-\[\#52525B\] { color: #A1A1AA !important; }
+html.dark .text-\[\#71717A\] { color: var(--cx-text-secondary) !important; }
+html.dark .text-\[\#A1A1AA\] { color: var(--cx-text-muted) !important; }
+html.dark .border-\[\#E4E4E7\] { border-color: var(--cx-border) !important; }
+html.dark .border-\[\#D4D4D8\] { border-color: #3F3F46 !important; }
+html.dark .divide-\[\#E4E4E7\] > :not(:last-child) { border-color: var(--cx-border) !important; }
+
+@keyframes overlay-show {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes overlay-hide {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes drawer-right-in {
+  from { opacity: 0; transform: translateX(24px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes drawer-right-out {
+  from { opacity: 1; transform: translateX(0); }
+  to { opacity: 0; transform: translateX(24px); }
+}
+
+@keyframes drawer-left-in {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes drawer-left-out {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
+}
+
+@keyframes modal-in {
+  from { opacity: 0; transform: translate(-50%, -48%) scale(0.98); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+@keyframes modal-out {
+  from { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  to { opacity: 0; transform: translate(-50%, -48%) scale(0.98); }
+}
+
+.cx-overlay[data-state="open"] {
+  animation: overlay-show 175ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.cx-overlay[data-state="closed"] {
+  animation: overlay-hide 150ms ease-in forwards;
+}
+
+.cx-drawer-right[data-state="open"] {
+  animation: drawer-right-in 185ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.cx-drawer-right[data-state="closed"] {
+  animation: drawer-right-out 150ms ease-in forwards;
+}
+
+.cx-drawer-left[data-state="open"] {
+  animation: drawer-left-in 185ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.cx-drawer-left[data-state="closed"] {
+  animation: drawer-left-out 150ms ease-in forwards;
+}
+
+.cx-modal[data-state="open"] {
+  animation: modal-in 175ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.cx-modal[data-state="closed"] {
+  animation: modal-out 150ms ease-in forwards;
+}
